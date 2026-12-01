@@ -58,3 +58,96 @@ class TestTensor(unittest.TestCase):
         self.scalar_from_cpp = testing.get_scalar()
         self.vector_from_cpp = testing.get_vector()
         self.matrix_from_cpp = testing.get_matrix()
+
+
+class TestTensorDSL(unittest.TestCase):
+    def check(self, t, corr):
+        """Asserts that t holds the same values as the NumPy array corr"""
+        self.assertTrue(np.allclose(np.array(t), corr))
+
+    def test_assignment(self):
+        self.t["i,j"] = self.A["i,j"]
+        self.check(self.t, self.a)
+
+    def test_permutation(self):
+        self.t["j,i"] = self.A["i,j"]
+        self.check(self.t, self.a.T)
+
+    def test_addition(self):
+        self.t["i,j"] = self.A["i,j"] + self.B["i,j"]
+        self.check(self.t, self.a + self.b)
+
+        self.t["i,j"] = self.A["i,j"] + self.B["j,i"]
+        self.check(self.t, self.a + self.b.T)
+
+    def test_subtraction(self):
+        self.t["i,j"] = self.A["i,j"] - self.B["i,j"]
+        self.check(self.t, self.a - self.b)
+
+        self.t["j,i"] = self.A["i,j"] - self.B["i,j"]
+        self.check(self.t, (self.a - self.b).T)
+
+    def test_multiplication(self):
+        self.t["i,j"] = self.A["i,j"] * self.B["i,j"]
+        self.check(self.t, self.a * self.b)
+
+        self.t["i,j"] = self.A["i,k"] * self.B["k,j"]
+        self.check(self.t, self.a @ self.b)
+
+        self.t[""] = self.A["i,j"] * self.B["i,j"]
+        self.check(self.t, np.sum(self.a * self.b))
+
+    def test_scalar_multiplication(self):
+        self.t["i,j"] = 2.0 * self.A["i,j"]
+        self.check(self.t, 2.0 * self.a)
+
+        self.t["i,j"] = self.A["i,j"] * 3
+        self.check(self.t, 3.0 * self.a)
+
+    def test_nested(self):
+        self.t["i,j"] = (self.A["i,j"] + self.B["i,j"]) - self.A["j,i"]
+        self.check(self.t, self.a + self.b - self.a.T)
+
+        self.t["i,j"] = 2.0 * self.A["i,k"] * self.B["k,j"]
+        self.check(self.t, 2.0 * self.a @ self.b)
+
+        self.t["i,j"] = self.A["i,k"] * self.B["k,j"] * 2.0
+        self.check(self.t, 2.0 * self.a @ self.b)
+
+        self.t["i,j"] = (self.A["i,k"] + self.B["i,k"]) * self.B["k,j"]
+        self.check(self.t, (self.a + self.b) @ self.b)
+
+        self.t["i,j"] = self.A["i,k"] * self.B["k,j"] - self.A["i,j"]
+        self.check(self.t, self.a @ self.b - self.a)
+
+    def test_aliasing(self):
+        self.A["i,j"] = self.A["i,j"] + self.B["i,j"]
+        self.check(self.A, self.a + self.b)
+
+    def test_temporaries(self):
+        expr = tensorwrapper.Tensor(self.a)["i,j"] * 2.0
+        self.t["i,j"] = expr
+        self.check(self.t, 2.0 * self.a)
+
+    def test_errors(self):
+        with self.assertRaises(RuntimeError):
+            self.t["i,j"] = self.A["i,k"] * self.B["k,l"] * self.A["l,j"]
+
+        with self.assertRaises(RuntimeError):
+            self.t["i,j"] = self.A["i,j"] + self.B["i,k"]
+
+        with self.assertRaises(RuntimeError):
+            self.t["i"] = self.A["i"]
+
+        with self.assertRaises(TypeError):
+            self.A["i,j"] + 1.0
+
+        with self.assertRaises(TypeError):
+            self.t["i,j"] = self.A
+
+    def setUp(self):
+        self.a = np.array([[1.0, 2.0], [3.0, 4.0]])
+        self.b = np.array([[5.0, 6.0], [7.0, 8.0]])
+        self.A = tensorwrapper.Tensor(self.a)
+        self.B = tensorwrapper.Tensor(self.b)
+        self.t = tensorwrapper.Tensor()
