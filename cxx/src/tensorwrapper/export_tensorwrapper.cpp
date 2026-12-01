@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "dsl/export_dsl.hpp"
 #include "tensor/export_tensor.hpp"
 
 namespace tensorwrapper {
@@ -21,6 +22,7 @@ namespace tensorwrapper {
 PYBIND11_MODULE(tensorwrapper, m) {
     m.doc() = "PyTensorWrapper : Python bindings for TensorWrapper";
 
+    export_dsl(m);
     export_tensor(m);
 }
 

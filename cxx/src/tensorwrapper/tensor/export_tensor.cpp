@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "../dsl/export_dsl.hpp"
 #include "export_tensor.hpp"
 #include <pybind11/numpy.h>
 #include <tensorwrapper/buffer/contiguous.hpp>
@@ -222,6 +223,22 @@ void export_tensor(py_module_reference m) {
       .def(py::self == py::self)
       .def(py::self != py::self)
       .def("__str__", [](Tensor& self) { return self.to_string(); })
+      // The DSL, e.g., C['i,j'] = A['i,j'] + B['i,j']. N.b. Python can not
+      // assign to a call, so the C++ syntax C("i,j") = ... is not possible.
+      .def(
+        "__getitem__",
+        [](py::object self, std::string labels) {
+            return std::make_shared<dsl::Expression>(self, std::move(labels));
+        },
+        py::arg("labels"))
+      .def(
+        "__setitem__",
+        [](Tensor& self, const std::string& labels,
+           const dsl::Expression& expr) {
+            auto out = self(labels);
+            dsl::evaluate(out, expr);
+        },
+        py::arg("labels"), py::arg("expr"))
       // NumPy falls back to this when the buffer protocol fails, i.e., for
       // element types NumPy can not describe, like sigma's intervals
       .def(

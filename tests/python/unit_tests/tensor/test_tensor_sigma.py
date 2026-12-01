@@ -94,6 +94,18 @@ class TestTensorSigma(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             tensorwrapper.Tensor(["not", "a", "number"])
 
+    def test_dsl(self):
+        a = tensorwrapper.Tensor(self.intervals)
+        t = tensorwrapper.Tensor()
+        t["i,j"] = 2.0 * a["i,j"] - a["i,j"]
+        for x, y in zip(np.array(t).flat, np.array(a).flat):
+            self.assertIs(type(x), sigma.IDouble)
+            self.assertTrue(x.contains(y))
+
+        t["i,j"] = a["i,j"] + a["i,j"]
+        corr = [[2.0 * x for x in row] for row in self.intervals]
+        self.check_round_trip(t, corr)
+
     def setUp(self):
         self.intervals = [
             [sigma.IDouble(0.5, 1.5), sigma.IDouble(1.5, 2.5)],
