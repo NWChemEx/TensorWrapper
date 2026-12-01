@@ -53,18 +53,37 @@ nwx_library(${PROJECT_NAME} "cxx/include" "cxx/src"
 target_compile_definitions(${PROJECT_NAME} PUBLIC
     $<$<BOOL:${ENABLE_SIGMA}>:ENABLE_SIGMA>)
 
-# sigma is linked BUILD_INTERFACE-only: it's still on its own CMaize-based
-# build (see NWXCMake/cmake/dependencies/sigma.cmake), so the raw "sigma"
-# target FetchContent produces is not IMPORTED and isn't part of this
-# project's own install(EXPORT) set. Requiring it there fails at generate
-# time ("target tensorwrapper... requires target sigma that is not in any
-# export set"). BUILD_INTERFACE keeps it available to this build (this
-# target's own sources, and other in-build consumers like the test binaries
-# and Python module) without making the installed/exported tensorwrapper
-# package require it.
+# How sigma is linked depends on where it came from (see
+# NWXCMake/cmake/dependencies/sigma.cmake).
+#
+# From the qcuncertainty-sigma wheel it is the IMPORTED target nwx::sigma, and
+# it is linked like any other public dependency. It has to be: ENABLE_SIGMA is
+# a PUBLIC definition, so anything built against the installed tensorwrapper
+# package compiles the sigma code paths in our headers and needs sigma's
+# headers too. The generated tensorwrapperConfig.cmake then finds sigma (from
+# the same wheel) before including our targets.
+#
+# Built from source, it is the raw "sigma" target CMaize defines, which is not
+# IMPORTED and isn't part of this project's own install(EXPORT) set. Requiring
+# it there fails at generate time ("target tensorwrapper... requires target
+# sigma that is not in any export set"), so it is linked BUILD_INTERFACE-only.
+# That keeps it available to this build (this target's own sources, and other
+# in-build consumers like the test binaries and Python module), but the
+# installed package is then only usable by consumers who provide sigma's
+# headers themselves.
 if(ENABLE_SIGMA)
-    target_link_libraries(${PROJECT_NAME} PUBLIC
-        $<BUILD_INTERFACE:${NWX_DEP_TARGET_sigma}>)
+    if("${NWX_DEP_TARGET_sigma}" STREQUAL "nwx::sigma")
+        target_link_libraries(${PROJECT_NAME} PUBLIC nwx::sigma)
+    elseif("${SKBUILD_STATE}" STREQUAL "wheel")
+        # A wheel whose config can not provide sigma breaks every package
+        # built against it, so don't produce one.
+        message(FATAL_ERROR
+            "ENABLE_SIGMA is on, but sigma was not resolved from the "
+            "qcuncertainty-sigma wheel, which this wheel build requires.")
+    else()
+        target_link_libraries(${PROJECT_NAME} PUBLIC
+            $<BUILD_INTERFACE:${NWX_DEP_TARGET_sigma}>)
+    endif()
 endif()
 
 # Generated config headers (e.g. from configure_file) live in binary dir
