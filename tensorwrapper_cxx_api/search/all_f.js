@@ -15,10 +15,11 @@ var searchData=
   ['require_5fvalid_5fn_12',['require_valid_n',['../namespacetensorwrapper_1_1generate.html#acbacb040a8248da82a266ce4bd89be32',1,'tensorwrapper::generate']]],
   ['result_5fbatch_13',['result_batch',['../classtensorwrapper_1_1buffer_1_1EinsumPlanner.html#adb8e22b19df4b015d6e3ea9726dd4841',1,'tensorwrapper::buffer::EinsumPlanner']]],
   ['result_5fmatrix_5flabels_14',['result_matrix_labels',['../classtensorwrapper_1_1buffer_1_1ContractionPlanner.html#abb5ce0de376a112693be688b113331cb',1,'tensorwrapper::buffer::ContractionPlanner']]],
-  ['rhs_5fbatch_15',['rhs_batch',['../classtensorwrapper_1_1buffer_1_1EinsumPlanner.html#a0fad2db6d38833581c36b7d13076385c',1,'tensorwrapper::buffer::EinsumPlanner']]],
-  ['rhs_5fdummy_16',['rhs_dummy',['../classtensorwrapper_1_1buffer_1_1ContractionPlanner.html#a0678ddaf69241e0f4ba77b512f409322',1,'tensorwrapper::buffer::ContractionPlanner::rhs_dummy()'],['../classtensorwrapper_1_1buffer_1_1EinsumPlanner.html#a83bedc1850db33307a110b80be5408d6',1,'tensorwrapper::buffer::EinsumPlanner::rhs_dummy()']]],
-  ['rhs_5ffree_17',['rhs_free',['../classtensorwrapper_1_1buffer_1_1ContractionPlanner.html#a9f514f56c3292f1b3656d6c03b50e513',1,'tensorwrapper::buffer::ContractionPlanner::rhs_free()'],['../classtensorwrapper_1_1buffer_1_1EinsumPlanner.html#a4bea363e23abcf27c1e0309276db2955',1,'tensorwrapper::buffer::EinsumPlanner::rhs_free()']]],
-  ['rhs_5fpermutation_18',['rhs_permutation',['../classtensorwrapper_1_1buffer_1_1ContractionPlanner.html#a88977a74cc3460b7e7f195ff6b64f771',1,'tensorwrapper::buffer::ContractionPlanner']]],
-  ['rhs_5ftrace_19',['rhs_trace',['../classtensorwrapper_1_1buffer_1_1EinsumPlanner.html#a171168232dd8d00081f3291393239cfd',1,'tensorwrapper::buffer::EinsumPlanner']]],
-  ['runtime_5fview_5ftype_20',['runtime_view_type',['../structtensorwrapper_1_1detail___1_1TensorInput.html#a6e693ef7d74ffbc7d38232b9b7d10c8d',1,'tensorwrapper::detail_::TensorInput']]]
+  ['rhs_15',['rhs',['../classtensorwrapper_1_1dsl_1_1Expression.html#a3a13e008d57839d9c28dd576caf75a55',1,'tensorwrapper::dsl::Expression']]],
+  ['rhs_5fbatch_16',['rhs_batch',['../classtensorwrapper_1_1buffer_1_1EinsumPlanner.html#a0fad2db6d38833581c36b7d13076385c',1,'tensorwrapper::buffer::EinsumPlanner']]],
+  ['rhs_5fdummy_17',['rhs_dummy',['../classtensorwrapper_1_1buffer_1_1ContractionPlanner.html#a0678ddaf69241e0f4ba77b512f409322',1,'tensorwrapper::buffer::ContractionPlanner::rhs_dummy()'],['../classtensorwrapper_1_1buffer_1_1EinsumPlanner.html#a83bedc1850db33307a110b80be5408d6',1,'tensorwrapper::buffer::EinsumPlanner::rhs_dummy()']]],
+  ['rhs_5ffree_18',['rhs_free',['../classtensorwrapper_1_1buffer_1_1ContractionPlanner.html#a9f514f56c3292f1b3656d6c03b50e513',1,'tensorwrapper::buffer::ContractionPlanner::rhs_free()'],['../classtensorwrapper_1_1buffer_1_1EinsumPlanner.html#a4bea363e23abcf27c1e0309276db2955',1,'tensorwrapper::buffer::EinsumPlanner::rhs_free()']]],
+  ['rhs_5fpermutation_19',['rhs_permutation',['../classtensorwrapper_1_1buffer_1_1ContractionPlanner.html#a88977a74cc3460b7e7f195ff6b64f771',1,'tensorwrapper::buffer::ContractionPlanner']]],
+  ['rhs_5ftrace_20',['rhs_trace',['../classtensorwrapper_1_1buffer_1_1EinsumPlanner.html#a171168232dd8d00081f3291393239cfd',1,'tensorwrapper::buffer::EinsumPlanner']]],
+  ['runtime_5fview_5ftype_21',['runtime_view_type',['../structtensorwrapper_1_1detail___1_1TensorInput.html#a6e693ef7d74ffbc7d38232b9b7d10c8d',1,'tensorwrapper::detail_::TensorInput']]]
 ];
