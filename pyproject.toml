@@ -24,7 +24,7 @@ requires = [
     "nwchemex-nwxcmake>=0.2.13",
     "nwchemex-utilities>=0.1.45",
     "nwchemex-parallelzone>=0.1.43",
-    "nwchemex-weaklytypedfloat>=0.0.36",
+    "nwchemex-weaklytypedfloat>=0.0.39",
     "qcuncertainty-sigma>=1.0.0",
 ]
 build-backend = "scikit_build_core.build"
@@ -43,7 +43,7 @@ dependencies = [
     "nwchemex-nwxcmake>=0.2.13",
     "nwchemex-utilities>=0.1.45",
     "nwchemex-parallelzone>=0.1.43",
-    "nwchemex-weaklytypedfloat>=0.0.36",
+    "nwchemex-weaklytypedfloat>=0.0.39",
     # The Python module imports sigma to hand interval and triplex elements to
     # and from Python, and the installed C++ package requires sigma's headers.
     "qcuncertainty-sigma>=1.0.0",

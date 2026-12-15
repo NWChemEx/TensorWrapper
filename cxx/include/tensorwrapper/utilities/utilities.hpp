@@ -17,6 +17,7 @@
 #pragma once
 #include <tensorwrapper/utilities/block_diagonal_matrix.hpp>
 #include <tensorwrapper/utilities/diagonal_matrix.hpp>
+#include <tensorwrapper/utilities/floating_point_conversion.hpp>
 #include <tensorwrapper/utilities/make_tensor.hpp>
 #include <tensorwrapper/utilities/to_json.hpp>
 
