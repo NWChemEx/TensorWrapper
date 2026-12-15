@@ -19,10 +19,12 @@
  *  Utilities for working with tensors whose floating-point types are only
  *  known at runtime, e.g., doubles or uncertain types.
  *
- *  Tensors of different floating-point types can not be combined, and WTF
- *  does not yet convert between them. Until it does, tensors of mixed types
- *  are handled by converting those holding doubles to the type of the others,
- *  with no uncertainty. Any other combination of types is an error.
+ *  Tensors of different floating-point types can not be combined. These
+ *  utilities support the common case where some tensors of a set hold
+ *  doubles (e.g., inputs which have no uncertainty) and the rest hold another
+ *  type: the tensors holding doubles are converted to the type of the others,
+ *  using WTF's wtf::buffer::convert_to with the Constructible policy. Any
+ *  other combination of types is an error.
  */
 #pragma once
 #include <optional>
@@ -103,9 +105,14 @@ const Tensor& type_guide(const Tensor& t, const Args&... ts) {
  *
  *  The tensor is used as is if it already has the type, so it is only copied
  *  when it must be converted. Otherwise it must hold doubles, each of which
- *  becomes an element of the new type with no uncertainty.
+ *  is explicitly converted to the new type. For uncertain types, the
+ *  resulting elements have no uncertainty.
  *
  *  The tensor being converted must outlive *this.
+ *
+ *  @note This conversion is not always exact. If the new type is less
+ *        precise than double, e.g., float or an uncertain type built on
+ *        float, each double is narrowed and may lose precision.
  */
 class AsTypeOf {
 public:
@@ -149,7 +156,8 @@ private:
 
 /** @brief The elements of @p t, which are of type @p FloatType.
  *
- *  The elements are in the order they are stored, which is row-major.
+ *  The elements are in the order they are stored, which is row-major. This
+ *  is a convenience wrapper around buffer::get_raw_data.
  *
  *  @tparam FloatType The type of the elements of @p t.
  *

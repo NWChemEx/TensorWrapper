@@ -78,6 +78,8 @@ TEMPLATE_LIST_TEST_CASE("AsTypeOf", "", types::floating_point_types) {
     auto d    = make_matrix<double>();
     auto like = make_matrix<TestType>();
 
+    // N.b. with TestType = float this narrows (see the test case below), and
+    // with TestType = ThresholdedAffine this needs explicit construction
     SECTION("Converts doubles") {
         AsTypeOf converted(d, like);
         REQUIRE(holds_type<TestType>(converted.get()));
@@ -109,6 +111,19 @@ TEMPLATE_LIST_TEST_CASE("AsTypeOf", "", types::floating_point_types) {
         REQUIRE_THROWS_AS(AsTypeOf(Tensor{}, like), std::runtime_error);
         REQUIRE_THROWS_AS(AsTypeOf(d, Tensor{}), std::runtime_error);
     }
+}
+
+TEST_CASE("AsTypeOf narrows doubles to floats") {
+    std::vector<double> values{0.1, 0.2};
+    auto d    = make_tensor({2}, values.begin(), values.end());
+    auto like = make_matrix<float>();
+
+    AsTypeOf converted(d, like);
+    const auto narrowed = elements<float>(converted.get());
+    REQUIRE(narrowed.size() == 2);
+    REQUIRE(narrowed[0] == static_cast<float>(0.1));
+    REQUIRE(narrowed[1] == static_cast<float>(0.2));
+    REQUIRE(double(narrowed[0]) != 0.1); // Precision was lost
 }
 
 TEMPLATE_LIST_TEST_CASE("elements", "", types::floating_point_types) {
