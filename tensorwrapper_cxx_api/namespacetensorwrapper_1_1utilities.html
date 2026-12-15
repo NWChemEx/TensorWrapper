@@ -74,6 +74,7 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">tensorwrapper::utilities Namespace Reference</div></div>
@@ -83,6 +84,12 @@ $(function() {
 <p>Namespace for helper functions.  
 <a href="namespacetensorwrapper_1_1utilities.html#details">More...</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classtensorwrapper_1_1utilities_1_1AsTypeOf.html">AsTypeOf</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A tensor, converted to the floating-point type of another one.  <a href="classtensorwrapper_1_1utilities_1_1AsTypeOf.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
 <tr class="memitem:aefdedef162f875b7cc860ac94476603c" id="r_aefdedef162f875b7cc860ac94476603c"><td class="memItemLeft" align="right" valign="top"><a id="aefdedef162f875b7cc860ac94476603c" name="aefdedef162f875b7cc860ac94476603c"></a>
@@ -103,6 +110,24 @@ Functions</h2></td></tr>
 <tr class="memitem:aa9626dbaaa5c94f986371ba16f59c15a" id="r_aa9626dbaaa5c94f986371ba16f59c15a"><td class="memItemLeft" align="right" valign="top"><a id="aa9626dbaaa5c94f986371ba16f59c15a" name="aa9626dbaaa5c94f986371ba16f59c15a"></a>
 <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a>&#160;</td><td class="memItemRight" valign="bottom"><b>diagonal_matrix</b> (const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;diagonal_elements)</td></tr>
 <tr class="separator:aa9626dbaaa5c94f986371ba16f59c15a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4808b5fb48df96b3de93c64d54ee0484" id="r_a4808b5fb48df96b3de93c64d54ee0484"><td class="memTemplParams" colspan="2">template&lt;typename FloatType &gt; </td></tr>
+<tr class="memitem:a4808b5fb48df96b3de93c64d54ee0484"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetensorwrapper_1_1utilities.html#a4808b5fb48df96b3de93c64d54ee0484">holds_type</a> (const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;t)</td></tr>
+<tr class="memdesc:a4808b5fb48df96b3de93c64d54ee0484"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does <code>t</code> hold elements of type <code>FloatType</code>?  <br /></td></tr>
+<tr class="separator:a4808b5fb48df96b3de93c64d54ee0484"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8b5a90104235cdb850187d6b2f42b2cd" id="r_a8b5a90104235cdb850187d6b2f42b2cd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetensorwrapper_1_1utilities.html#a8b5a90104235cdb850187d6b2f42b2cd">holds_doubles</a> (const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;t)</td></tr>
+<tr class="memdesc:a8b5a90104235cdb850187d6b2f42b2cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Does <code>t</code> hold doubles?  <br /></td></tr>
+<tr class="separator:a8b5a90104235cdb850187d6b2f42b2cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca3bbef6fa5930a1be9fe248f5ab5003" id="r_aca3bbef6fa5930a1be9fe248f5ab5003"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacetensorwrapper_1_1utilities.html#aca3bbef6fa5930a1be9fe248f5ab5003">type_guide</a> (const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;t) noexcept</td></tr>
+<tr class="memdesc:aca3bbef6fa5930a1be9fe248f5ab5003"><td class="mdescLeft">&#160;</td><td class="mdescRight">Picks the tensor whose floating-point type a set of tensors is used in, when there is only one tensor.  <br /></td></tr>
+<tr class="separator:aca3bbef6fa5930a1be9fe248f5ab5003"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a10db0a10e954262487009ee25b29064d" id="r_a10db0a10e954262487009ee25b29064d"><td class="memTemplParams" colspan="2">template&lt;typename... Args&gt; </td></tr>
+<tr class="memitem:a10db0a10e954262487009ee25b29064d"><td class="memTemplItemLeft" align="right" valign="top">const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetensorwrapper_1_1utilities.html#a10db0a10e954262487009ee25b29064d">type_guide</a> (const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;t, const Args &amp;... ts)</td></tr>
+<tr class="memdesc:a10db0a10e954262487009ee25b29064d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Picks the tensor whose floating-point type a set of tensors is used in.  <br /></td></tr>
+<tr class="separator:a10db0a10e954262487009ee25b29064d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4a902d5d58db1c537966efed0cdff397" id="r_a4a902d5d58db1c537966efed0cdff397"><td class="memTemplParams" colspan="2">template&lt;typename FloatType &gt; </td></tr>
+<tr class="memitem:a4a902d5d58db1c537966efed0cdff397"><td class="memTemplItemLeft" align="right" valign="top">std::span&lt; const FloatType &gt;&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacetensorwrapper_1_1utilities.html#a4a902d5d58db1c537966efed0cdff397">elements</a> (const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;t)</td></tr>
+<tr class="memdesc:a4a902d5d58db1c537966efed0cdff397"><td class="mdescLeft">&#160;</td><td class="mdescRight">The elements of <code>t</code>, which are of type <code>FloatType</code>.  <br /></td></tr>
+<tr class="separator:a4a902d5d58db1c537966efed0cdff397"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:afe89b43ed2037f9541c291dc15e5eaed" id="r_afe89b43ed2037f9541c291dc15e5eaed"><td class="memTemplParams" colspan="2"><a id="afe89b43ed2037f9541c291dc15e5eaed" name="afe89b43ed2037f9541c291dc15e5eaed"></a>
 template&lt;typename BeginIterator , typename EndIterator &gt; </td></tr>
 <tr class="memitem:afe89b43ed2037f9541c291dc15e5eaed"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><b>make_tensor</b> (std::vector&lt; std::size_t &gt; shape, BeginIterator begin, EndIterator end)</td></tr>
@@ -148,6 +173,130 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>to_json_</b> (std::os
 
 </div>
 </div>
+<a id="a4a902d5d58db1c537966efed0cdff397" name="a4a902d5d58db1c537966efed0cdff397"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a902d5d58db1c537966efed0cdff397">&#9670;&#160;</a></span>elements()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename FloatType &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">std::span&lt; const FloatType &gt; tensorwrapper::utilities::elements </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The elements of <code>t</code>, which are of type <code>FloatType</code>. </p>
+<p>The elements are in the order they are stored, which is row-major. This is a convenience wrapper around buffer::get_raw_data.</p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">FloatType</td><td>The type of the elements of <code>t</code>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>The tensor whose elements are returned. Must outlive the returned span.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>A read-only view of the elements of <code>t</code>.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if <code>t</code> does not have a contiguous buffer, or if the elements of <code>t</code> are not of type <code>FloatType</code>. Strong throw guarantee. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a8b5a90104235cdb850187d6b2f42b2cd" name="a8b5a90104235cdb850187d6b2f42b2cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8b5a90104235cdb850187d6b2f42b2cd">&#9670;&#160;</a></span>holds_doubles()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tensorwrapper::utilities::holds_doubles </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Does <code>t</code> hold doubles? </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>The tensor whose elements are checked.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the elements of <code>t</code> are doubles and false otherwise.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if <code>t</code> does not have a contiguous buffer. Strong throw guarantee. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a4808b5fb48df96b3de93c64d54ee0484" name="a4808b5fb48df96b3de93c64d54ee0484"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4808b5fb48df96b3de93c64d54ee0484">&#9670;&#160;</a></span>holds_type()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename FloatType &gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool tensorwrapper::utilities::holds_type </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Does <code>t</code> hold elements of type <code>FloatType</code>? </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">FloatType</td><td>The floating-point type to check for.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>The tensor whose elements are checked.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the elements of <code>t</code> are of type <code>FloatType</code> and false otherwise.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if <code>t</code> does not have a contiguous buffer, e.g., because it is default constructed. Strong throw guarantee. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 <a id="aa2d89014992766effe38b8f7eb20cf8c" name="aa2d89014992766effe38b8f7eb20cf8c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa2d89014992766effe38b8f7eb20cf8c">&#9670;&#160;</a></span>to_json()</h2>
 
@@ -185,6 +334,99 @@ void&#160;</td><td class="memItemRight" valign="bottom"><b>to_json_</b> (std::os
 </dl>
 <dl class="section note"><dt>Note</dt><dd>Since the caller controls the stream that is passed in, it is assumed that the caller has set the stream up to print floating point values in their desired format. For example, do <code>os &lt;&lt; std::fixed &lt;&lt; std::setprecision(8);</code> prior to calling <code>to_json</code> to guarantee all floating point values are printed with 8 decimal places.</dd></dl>
 <dl class="section return"><dt>Returns</dt><dd>This function returns <code>os</code> by reference to support chaining. </dd></dl>
+
+</div>
+</div>
+<a id="aca3bbef6fa5930a1be9fe248f5ab5003" name="aca3bbef6fa5930a1be9fe248f5ab5003"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca3bbef6fa5930a1be9fe248f5ab5003">&#9670;&#160;</a></span>type_guide() <span class="overload">[1/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp; tensorwrapper::utilities::type_guide </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;&#160;</td>
+          <td class="paramname"><em>t</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">noexcept</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Picks the tensor whose floating-point type a set of tensors is used in, when there is only one tensor. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>The tensor.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd><code>t</code>, by read-only reference.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">None</td><td>No throw guarantee. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="a10db0a10e954262487009ee25b29064d" name="a10db0a10e954262487009ee25b29064d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a10db0a10e954262487009ee25b29064d">&#9670;&#160;</a></span>type_guide() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename... Args&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp; tensorwrapper::utilities::type_guide </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="classtensorwrapper_1_1Tensor.html">Tensor</a> &amp;&#160;</td>
+          <td class="paramname"><em>t</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const Args &amp;...&#160;</td>
+          <td class="paramname"><em>ts</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Picks the tensor whose floating-point type a set of tensors is used in. </p>
+<dl class="tparams"><dt>Template Parameters</dt><dd>
+  <table class="tparams">
+    <tr><td class="paramname">Args</td><td>The types of the remaining tensors. Each must be <a class="el" href="classtensorwrapper_1_1Tensor.html" title="Represents a multi-dimensional array of values.">Tensor</a>.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">t</td><td>The first tensor. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">ts</td><td>The remaining tensors.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>The first tensor which does not hold doubles, or, if they all hold doubles, the last one. The other tensors are converted to its type with <a class="el" href="classtensorwrapper_1_1utilities_1_1AsTypeOf.html" title="A tensor, converted to the floating-point type of another one.">AsTypeOf</a>.</dd></dl>
+<dl class="exception"><dt>Exceptions</dt><dd>
+  <table class="exception">
+    <tr><td class="paramname">std::runtime_error</td><td>if a tensor which is checked does not have a contiguous buffer. Strong throw guarantee. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
